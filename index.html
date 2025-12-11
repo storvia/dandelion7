@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibrant Marketing Course Landing</title>
+
+<style>
+:root{
+  --primary:#FF4081;  /* Hot Pink */
+  --accent:#FFC107;   /* Yellow */
+  --bg:#FFF0F5;       /* Light Lavender */
+  --text:#212121;     /* Dark Gray */
+  --surface:#FFFFFF;  /* White Cards */
+}
+body{
+  margin:0;
+  font-family:'Nunito', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 40px;
+  background:var(--surface);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.navbar a{
+  margin-left:20px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:700;
+  transition:color 0.3s;
+}
+.navbar a:hover{color:var(--primary);}
+
+section{display:none;padding:80px 40px;min-height:100vh;opacity:0;transition:opacity 0.6s;}
+section.active{display:block;opacity:1;}
+
+.hero h1{font-size:48px;margin-bottom:20px;}
+.hero p{font-size:20px;margin-bottom:20px;}
+.cta{
+  background:var(--primary);
+  color:#fff;
+  padding:16px 36px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.cta:hover{
+  transform:scale(1.07);
+  box-shadow:0 8px 20px rgba(255,64,129,0.4);
+}
+
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:40px;}
+.card{background:var(--surface);padding:25px;border-radius:14px;transition:transform 0.3s,box-shadow 0.3s;}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(255,193,7,0.3);}
+.price{font-size:38px;color:var(--accent);}
+.price-card{text-align:center;padding:30px;background:var(--surface);border-radius:14px;transition:transform 0.3s,box-shadow 0.3s;}
+.price-card:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(255,64,129,0.3);}
+.price-card.highlight{border:2px solid var(--primary);}
+footer{text-align:center;padding:20px;background:var(--bg);opacity:0.8;}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">VibrantLearn</div>
+  <nav>
+    <a onclick="showSection('hero')">Home</a>
+    <a onclick="showSection('features')">Features</a>
+    <a onclick="showSection('pricing')">Pricing</a>
+  </nav>
+</header>
+
+<section id="hero" class="active hero">
+  <h1 id="course-title">Marketing That Pops!</h1>
+  <p id="course-description">Grab attention, create excitement, and convert like never before. Perfect for marketers who love energy and results.</p>
+  <button class="cta" onclick="scrollToSection('features')" id="cta-text">Get Started</button>
+
+  <div class="grid benefits">
+    <div class="card" id="benefit1"></div>
+    <div class="card" id="benefit2"></div>
+    <div class="card" id="benefit3"></div>
+    <div class="card" id="benefit4"></div>
+  </div>
+</section>
+
+<section id="features">
+  <h1>Course Features</h1>
+  <p>Modules dynamically injected from JSON-ready mock data.</p>
+  <div id="features-container" class="grid"></div>
+</section>
+
+<section id="pricing">
+  <h1>Pricing & Plans</h1>
+  <div class="grid pricing-grid">
+    <div class="price-card" id="tier1"></div>
+    <div class="price-card highlight" id="tier2"></div>
+    <div class="price-card" id="tier3"></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 VibrantLearn. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function scrollToSection(id){showSection(id);window.scrollTo({top:0,behavior:'smooth'});}
+
+const jsonData={
+  "courseTitle":"Marketing That Pops!",
+  "courseDescription":"Grab attention, create excitement, and convert like never before. Perfect for marketers who love energy and results.",
+  "ctaText":"Get Started",
+  "benefits":["High-converting ad campaigns","Creative content formulas","Engaging social media tactics","Proven email sequences"],
+  "features":[
+    {"title":"Vibrant Video Lessons","description":"Learn with dynamic, energetic video tutorials."},
+    {"title":"Interactive Challenges","description":"Apply strategies in real-world scenarios."},
+    {"title":"Marketing Templates","description":"Ready-to-use assets for campaigns."},
+    {"title":"Expert Insights","description":"Tips from top marketing professionals."}
+  ],
+  "pricing":[
+    {"name":"Starter","price":"$0","desc":"Access to intro lessons and templates"},
+    {"name":"Pro","price":"$69/mo","desc":"Full course + interactive challenges"},
+    {"name":"Elite","price":"$249/mo","desc":"All content + mentorship + bonus materials"}
+  ],
+  "gumroadLink":"https://gumroad.com/mock-vibrant-course"
+};
+
+document.getElementById('course-title').innerText=jsonData.courseTitle;
+document.getElementById('course-description').innerText=jsonData.courseDescription;
+document.getElementById('cta-text').innerText=jsonData.ctaText;
+
+jsonData.benefits.forEach((b,i)=>{
+  const id='benefit'+(i+1);
+  document.getElementById(id).innerHTML=`<h3>Benefit ${i+1}</h3><p>${b}</p>`;
+});
+
+const featuresContainer=document.getElementById('features-container');
+jsonData.features.forEach(f=>{
+  const c=document.createElement('div');
+  c.className='card';
+  c.innerHTML=`<h3>${f.title}</h3><p>${f.description}</p>`;
+  featuresContainer.appendChild(c);
+});
+
+['tier1','tier2','tier3'].forEach((id,i)=>{
+  const t=jsonData.pricing[i];
+  document.getElementById(id).innerHTML=`<h2>${t.name}</h2><p class="price">${t.price}</p><p>${t.desc}</p>`;
+});
+</script>
+
+</body>
+</html>
